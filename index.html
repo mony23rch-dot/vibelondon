@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>vibe.london</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0F0500;display:flex;justify-content:center;min-height:100vh;font-family:system-ui,-apple-system,sans-serif}
+.app{background:#1A0A00;width:100%;max-width:390px;min-height:100vh;position:relative;padding-bottom:72px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#1A0A00}
+.logo{font-size:18px;font-weight:500;color:#F5C4B3;letter-spacing:-0.3px}
+.logo span{color:#D85A30}
+.nav-right{display:flex;align-items:center;gap:12px}
+.avatar{width:30px;height:30px;border-radius:50%;background:#D85A30;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#4A1B0C}
+.hero{background:#2C1200;padding:20px 18px 18px}
+.hero-label{font-size:11px;color:#D85A30;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
+.hero-title{font-size:22px;font-weight:500;color:#F5C4B3;line-height:1.3;margin-bottom:4px}
+.hero-sub{font-size:13px;color:#888780;margin-bottom:14px}
+.tags{display:flex;gap:7px;flex-wrap:wrap}
+.tag{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid;transition:all 0.15s}
+.tag.on{background:#D85A30;color:#fff;border-color:#D85A30}
+.tag.off{background:transparent;color:#888780;border-color:#5F5E5A}
+.section{padding:16px 18px 0}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sec-title{font-size:14px;font-weight:500;color:#F5C4B3}
+.sec-link{font-size:12px;color:#D85A30;cursor:pointer}
+.ecard{background:#2C1200;border-radius:10px;overflow:hidden;margin-bottom:10px;border:1px solid #3D1A00;cursor:pointer;text-decoration:none;display:block}
+.eimg{height:76px;display:flex;flex-direction:column;justify-content:space-between;padding:10px}
+.edate{font-size:12px;font-weight:500}
+.badge{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:600;align-self:flex-start}
+.ebody{padding:10px}
+.etitle{font-size:13px;font-weight:500;color:#F5C4B3;margin-bottom:4px}
+.emeta{font-size:11px;color:#888780;display:flex;gap:10px;flex-wrap:wrap}
+.eprice{color:#D85A30}
+.loading{font-size:13px;color:#888780;padding:12px 0;text-align:center}
+.mlist{background:#2C1200;border-radius:10px;padding:2px 12px;border:1px solid #3D1A00}
+.mrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #1A0A00}
+.mrow:last-child{border-bottom:none}
+.mart{width:40px;height:40px;border-radius:7px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#F5C4B3;font-size:15px}
+.minfo{flex:1;min-width:0}
+.mtitle{font-size:13px;font-weight:500;color:#F5C4B3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.martist{font-size:11px;color:#888780;margin-top:1px}
+.mgenre{font-size:10px;padding:2px 8px;border-radius:10px;background:#3D1A00;color:#D85A30;flex-shrink:0}
+.slist{background:#2C1200;border-radius:10px;padding:2px 12px;border:1px solid #3D1A00}
+.srow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #1A0A00;cursor:pointer}
+.srow:last-child{border-bottom:none}
+.sdot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.sinfo{flex:1}
+.sname{font-size:13px;font-weight:500;color:#F5C4B3}
+.stype{font-size:11px;color:#888780;margin-top:1px}
+.sarea{font-size:10px;padding:2px 8px;border-radius:10px;background:#3D1A00;color:#D85A30;flex-shrink:0}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:16px}
+.gcard{background:#2C1200;border-radius:10px;padding:12px;border:1px solid #3D1A00;cursor:pointer}
+.gcard:hover{border-color:#D85A30}
+.gicon{width:34px;height:34px;border-radius:8px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.gname{font-size:12px;font-weight:500;color:#F5C4B3;margin-bottom:2px}
+.gmem{font-size:11px;color:#888780}
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:390px;display:flex;background:#0F0500;padding:10px 0 14px;border-top:1px solid #2C1200;z-index:10}
+.bitem{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.blabel{font-size:10px;color:#5F5E5A}
+.bitem.active .blabel{color:#D85A30}
+.bdot{width:4px;height:4px;border-radius:50%;background:#D85A30}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="nav">
+    <div class="logo">vibe<span>.</span>london</div>
+    <div class="nav-right">
+      <i class="ti ti-search" style="font-size:18px;color:#888780"></i>
+      <div class="avatar">YO</div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-label">London</div>
+    <div class="hero-title">What's your vibe this week?</div>
+    <div class="hero-sub">Events, music and community — for us, by us</div>
+    <div class="tags">
+      <div class="tag on">All</div>
+      <div class="tag off">Tonight</div>
+      <div class="tag off">Events</div>
+      <div class="tag off">Music</div>
+      <div class="tag off">Spaces</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-title">Events this week</div>
+      <div class="sec-link">See all</div>
+    </div>
+    <div id="events-container">
+      <div class="loading">Loading events...</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-title">Music — Black queer British</div>
+      <div class="sec-link">Full playlist</div>
+    </div>
+    <div class="mlist">
+      <div class="mrow">
+        <div class="mart" style="background:#3C3489"><i class="ti ti-music"></i></div>
+        <div class="minfo"><div class="mtitle">Softly</div><div class="martist">Arlo Parks</div></div>
+        <div class="mgenre">Indie soul</div>
+      </div>
+      <div class="mrow">
+        <div class="mart" style="background:#712B13"><i class="ti ti-music"></i></div>
+        <div class="minfo"><div class="mtitle">Slow rush</div><div class="martist">Ego Ella May</div></div>
+        <div class="mgenre">Neo soul</div>
+      </div>
+      <div class="mrow">
+        <div class="mart" style="background:#085041"><i class="ti ti-music"></i></div>
+        <div class="minfo"><div class="mtitle">Love again</div><div class="martist">MNEK</div></div>
+        <div class="mgenre">Pop / R&amp;B</div>
+      </div>
+      <div class="mrow">
+        <div class="mart" style="background:#533A00"><i class="ti ti-music"></i></div>
+        <div class="minfo"><div class="mtitle">Witness</div><div class="martist">Greentea Peng</div></div>
+        <div class="mgenre">Alt R&amp;B</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-title">Spaces</div>
+      <div class="sec-link">See map</div>
+    </div>
+    <div class="slist">
+      <div class="srow">
+        <div class="sdot" style="background:#D85A30"></div>
+        <div class="sinfo"><div class="sname">Gays the Word</div><div class="stype">LGBTQ+ bookshop</div></div>
+        <div class="sarea">Bloomsbury</div>
+      </div>
+      <div class="srow">
+        <div class="sdot" style="background:#7F77DD"></div>
+        <div class="sinfo"><div class="sname">Peckham Levels</div><div class="stype">Arts and community space</div></div>
+        <div class="sarea">Peckham</div>
+      </div>
+      <div class="srow">
+        <div class="sdot" style="background:#1D9E75"></div>
+        <div class="sinfo"><div class="sname">Afrikana</div><div class="stype">Afro-Caribbean restaurant</div></div>
+        <div class="sarea">Brixton</div>
+      </div>
+      <div class="srow">
+        <div class="sdot" style="background:#EF9F27"></div>
+        <div class="sinfo"><div class="sname">Rich Mix</div><div class="stype">Arts venue and cinema</div></div>
+        <div class="sarea">Shoreditch</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="padding-top:16px">
+    <div class="sec-head">
+      <div class="sec-title">Community groups</div>
+      <div class="sec-link">Browse all</div>
+    </div>
+    <div class="ggrid">
+      <div class="gcard">
+        <div class="gicon" style="background:#3C3489"><i class="ti ti-briefcase" style="color:#CECBF6"></i></div>
+        <div class="gname">BLQ entrepreneurs</div>
+        <div class="gmem">204 members</div>
+      </div>
+      <div class="gcard">
+        <div class="gicon" style="background:#712B13"><i class="ti ti-confetti" style="color:#F5C4B3"></i></div>
+        <div class="gname">Parties &amp; nightlife</div>
+        <div class="gmem">891 members</div>
+      </div>
+      <div class="gcard">
+        <div class="gicon" style="background:#085041"><i class="ti ti-leaf" style="color:#9FE1CB"></i></div>
+        <div class="gname">Nature &amp; wellness</div>
+        <div class="gmem">156 members</div>
+      </div>
+      <div class="gcard">
+        <div class="gicon" style="background:#533A00"><i class="ti ti-ball-football" style="color:#FAC775"></i></div>
+        <div class="gname">Queer sports London</div>
+        <div class="gmem">318 members</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bnav">
+    <div class="bitem active">
+      <i class="ti ti-home" style="font-size:20px;color:#D85A30"></i>
+      <div class="blabel" style="color:#D85A30">Home</div>
+      <div class="bdot"></div>
+    </div>
+    <div class="bitem">
+      <i class="ti ti-calendar" style="font-size:20px;color:#5F5E5A"></i>
+      <div class="blabel">Events</div>
+    </div>
+    <div class="bitem">
+      <i class="ti ti-music" style="font-size:20px;color:#5F5E5A"></i>
+      <div class="blabel">Music</div>
+    </div>
+    <div class="bitem">
+      <i class="ti ti-map-pin" style="font-size:20px;color:#5F5E5A"></i>
+      <div class="blabel">Spaces</div>
+    </div>
+    <div class="bitem">
+      <i class="ti ti-users" style="font-size:20px;color:#5F5E5A"></i>
+      <div class="blabel">Community</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTW4ic9MDyNsS517iaq32-E748eh7nKun91-8HlIwoEqjyAougxLJQBCx4sBLxVG_XF8SM6lwuCBP06/pub?gid=0&single=true&output=csv';
+
+const CATEGORY_STYLES = {
+  'Music':      { banner: '#3C3489', dateColor: '#CECBF6', badgeBg: '#FAC775', badgeText: '#412402' },
+  'Fashion':    { banner: '#712B13', dateColor: '#F5C4B3', badgeBg: '#ED93B1', badgeText: '#4B1528' },
+  'Exhibition': { banner: '#085041', dateColor: '#9FE1CB', badgeBg: '#5DCAA5', badgeText: '#04342C' },
+  'Party':      { banner: '#533A00', dateColor: '#FAC775', badgeBg: '#F0997B', badgeText: '#4A1B0C' },
+  'Social':     { banner: '#3D1A00', dateColor: '#F5C4B3', badgeBg: '#D85A30', badgeText: '#fff'    },
+};
+
+function parseCSV(text) {
+  const lines = text.trim().split('\n');
+  const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
+  return lines.slice(1).map(line => {
+    const vals = [];
+    let cur = '', inQ = false;
+    for (let c of line) {
+      if (c === '"') { inQ = !inQ; }
+      else if (c === ',' && !inQ) { vals.push(cur.trim()); cur = ''; }
+      else cur += c;
+    }
+    vals.push(cur.trim());
+    const obj = {};
+    headers.forEach((h, i) => obj[h] = (vals[i] || '').replace(/^"|"$/g, ''));
+    return obj;
+  });
+}
+
+function buildEventCard(ev) {
+  const cat = ev.category || 'Social';
+  const style = CATEGORY_STYLES[cat] || CATEGORY_STYLES['Social'];
+  const priceClass = ev.price && ev.price !== 'Free' ? ' eprice' : '';
+  const cardHtml = `
+    <div class="ecard" ${ev.link ? `onclick="window.open('${ev.link}','_blank')"` : ''}>
+      <div class="eimg" style="background:${style.banner}">
+        <div class="edate" style="color:${style.dateColor}">${ev.date_display || ev.date || ''}</div>
+        <div class="badge" style="background:${style.badgeBg};color:${style.badgeText}">${cat}</div>
+      </div>
+      <div class="ebody">
+        <div class="etitle">${ev.name || ''}</div>
+        <div class="emeta">
+          <span>${[ev.venue, ev.area].filter(Boolean).join(', ')}</span>
+          ${ev.time ? `<span>${ev.time}</span>` : ''}
+          ${ev.price ? `<span class="${priceClass}">${ev.price}</span>` : ''}
+        </div>
+      </div>
+    </div>`;
+  return cardHtml;
+}
+
+async function loadEvents() {
+  const container = document.getElementById('events-container');
+  try {
+    const res = await fetch(SHEET_CSV);
+    const text = await res.text();
+    const events = parseCSV(text);
+    if (!events.length) {
+      container.innerHTML = '<div class="loading">No events yet — check back soon.</div>';
+      return;
+    }
+    container.innerHTML = events.map(buildEventCard).join('');
+  } catch (e) {
+    container.innerHTML = '<div class="loading">Could not load events.</div>';
+  }
+}
+
+loadEvents();
+
+document.querySelectorAll('.tag').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tag').forEach(x => { x.classList.remove('on'); x.classList.add('off'); });
+    t.classList.remove('off'); t.classList.add('on');
+  });
+});
+
+document.querySelectorAll('.bitem').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.bitem').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
